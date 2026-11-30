@@ -10,6 +10,7 @@
 
 - [Biome](https://biomejs.dev/)
 - [Parcel](https://parceljs.org/recipes/react/)
+- [EmbedPDF](https://www.embedpdf.com/docs/viewer/react/quick-start)
 
 - [React v19](https://react.dev/)
 - [React Router v8](https://reactrouter.com/start/declarative/installation)
