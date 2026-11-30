@@ -1,13 +1,13 @@
 import { Outlet } from "react-router";
-import { Navbar } from "./Navbar";
-import { Footer } from "./Footer";
+import { Footer } from "../components/Footer";
+import { Navbar } from "../components/Navbar";
 
 export const RootLayout = () => {
 	return (
 		<div>
 			<Navbar />
-            <Outlet />
-            <Footer />
+			<Outlet />
+			<Footer />
 		</div>
 	);
 };
