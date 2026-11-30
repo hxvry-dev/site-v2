@@ -7,9 +7,9 @@ import {
 
 interface SocialLinkProps {
 	key: string;
-	title: string;
 	url: string;
-	icon: Icon;
+    icon: Icon;
+    title?: string;
 	hoverText?: string;
 }
 export const Footer = () => {
@@ -21,31 +21,28 @@ export const Footer = () => {
 	const socialLinks: SocialLinkProps[] = [
 		{
 			key: "li",
-			title: "LinkedIn",
 			url: "https://www.linkedin.com/in/henry-ouellette-8a3b36201/",
 			icon: IconBrandLinkedinFilled,
 			hoverText: "Visit my LinkedIn!",
 		},
 		{
 			key: "re",
-			title: "My Resume",
 			url: "/resume",
 			icon: IconBookFilled,
 			hoverText: "Check out my Resume",
 		},
 		{
 			key: "gh",
-			title: "GitHub",
 			url: "https://github.com/hxvry-dev",
 			icon: IconBrandGithubFilled,
 			hoverText: "Visit my GitHub!",
 		},
 	];
 	return (
-        <footer className="footer footer-center bg-base-200 text-base-content items-center p-4">
+        <footer className="footer footer-center bg-base-300 text-base-content items-center p-4">
             <nav className="grid-flow-col gap-4 md:place-self-center">
                 {socialLinks.map((item) => (
-                    <a href={item.url} key={item.key}>
+                    <a href={item.url} key={item.key} title={item.hoverText}>
                         <item.icon />
                     </a>
                 ))}
