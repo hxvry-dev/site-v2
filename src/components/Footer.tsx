@@ -1,23 +1,18 @@
 import {
+	type Icon,
 	IconBookFilled,
 	IconBrandGithubFilled,
 	IconBrandLinkedinFilled,
-	type Icon,
 } from "@tabler/icons-react";
 
 interface SocialLinkProps {
 	key: string;
 	url: string;
-    icon: Icon;
-    title?: string;
+	icon: Icon;
+	title?: string;
 	hoverText?: string;
 }
 export const Footer = () => {
-    const roundry = new URL(
-        "../images/roundry_nobg.png?as=png&width=64",
-        import.meta.url,
-    ).href;
-
 	const socialLinks: SocialLinkProps[] = [
 		{
 			key: "li",
@@ -39,14 +34,14 @@ export const Footer = () => {
 		},
 	];
 	return (
-        <footer className="footer footer-center bg-base-300 text-base-content items-center p-4">
-            <nav className="grid-flow-col gap-4 md:place-self-center">
-                {socialLinks.map((item) => (
-                    <a href={item.url} key={item.key} title={item.hoverText}>
-                        <item.icon />
-                    </a>
-                ))}
-            </nav>
-        </footer>
-    );
+		<footer className="footer footer-center bg-base-200 text-base-content items-center p-4">
+			<nav className="grid-flow-col gap-4 md:place-self-center">
+				{socialLinks.map((item) => (
+					<a href={item.url} key={item.key} title={item.hoverText}>
+						<item.icon />
+					</a>
+				))}
+			</nav>
+		</footer>
+	);
 };
