@@ -10,8 +10,8 @@
 @plugin "daisyui";
 
 @theme {
-    --font-code: 'Source Code Pro Variable', monospace;
-    --font-mono: 'DM Mono', monospace;
-    --font-sans: 'DM Sans Variable', sans-serif;
-    --font-logo: 'Doto Variable', sans-serif;
+	--font-code: "Source Code Pro Variable", monospace;
+	--font-mono: "DM Mono", monospace;
+	--font-sans: "DM Sans Variable", sans-serif;
+	--font-logo: "Doto Variable", sans-serif;
 }
