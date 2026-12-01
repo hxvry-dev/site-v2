@@ -18,10 +18,10 @@ if (container) {
 			<BrowserRouter>
 				<Routes>
 					<Route path="/" element={<RootLayout />}>
-                        <Route index element={<Home />} />
-                        <Route path="projects" element={<Projects />} />
-                        <Route path="*" element={<Soon />} />
-                    </Route>
+						<Route index element={<Home />} />
+						<Route path="projects" element={<Projects />} />
+						<Route path="*" element={<Soon />} />
+					</Route>
 				</Routes>
 			</BrowserRouter>
 		</StrictMode>,
