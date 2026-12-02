@@ -7,11 +7,13 @@
 @import "@fontsource-variable/dm-sans";
 /* End Fonts */
 
-@plugin "daisyui";
+@plugin "daisyui" {
+    themes: black --default --prefersdark;
+}
 
 @theme {
-	--font-code: "Source Code Pro Variable", monospace;
-	--font-mono: "DM Mono", monospace;
-	--font-sans: "DM Sans Variable", sans-serif;
-	--font-logo: "Doto Variable", sans-serif;
+    --font-code: "Source Code Pro Variable", monospace;
+    --font-mono: "DM Mono", monospace;
+    --font-sans: "DM Sans Variable", sans-serif;
+    --font-logo: "Doto Variable", sans-serif;
 }

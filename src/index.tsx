@@ -5,9 +5,9 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import "./App.css";
 
 import { Home } from "./pages/Home";
+import { Projects } from "./pages/Projects";
 import { RootLayout } from "./pages/RootLayout";
 import { Soon } from "./pages/Soon";
-import { Projects } from "./pages/Projects";
 
 const container = document.getElementById("app");
 
