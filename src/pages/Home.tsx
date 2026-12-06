@@ -15,20 +15,15 @@ export const Home = () => {
                     </h1>
                 </div>
             </div>
-            <details
-                className="collapse bg-base-100 border border-base-300"
-                name="my-accordion-det-1"
-            >
-                <summary className="collapse-title font-semibold">
-                    A little about me!{" "}
-                    <span className="font-features-['smcp','c2sc']">
-                        (click)
-                    </span>
-                </summary>
+            <div className="collapse bg-base-100 border border-base-300 duration-300 ease-in-out">
+                <input type="checkbox" name="my-accordion-btn-1" />
+                <div className="collapse-title font-semibold">
+                    A little about me! (click)
+                </div>
                 <div className="collapse-content">
                     <AboutMe />
                 </div>
-            </details>
+            </div>
             <div className="divider" />
             <div>
                 I decided to re-work my{" "}
