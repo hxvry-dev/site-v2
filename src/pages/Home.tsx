@@ -1,4 +1,5 @@
 import { AboutMe } from "../components/AboutMe";
+import { BuildList } from "../components/BuildList";
 
 export const Home = () => {
 	return (
@@ -15,8 +16,9 @@ export const Home = () => {
 			</div>
 			<div className="collapse bg-base-100 border border-base-300 duration-300 ease-in-out">
 				<input type="checkbox" name="my-accordion-btn-1" />
-				<div className="collapse-title font-semibold">
-					A little about me! (click)
+				<div className="flex collapse-title font-semibold justify-between items-center">
+					<div>A little about me!</div>
+					<div className="italic font-extralight">(click)</div>
 				</div>
 				<div className="collapse-content">
 					<AboutMe />
@@ -28,6 +30,14 @@ export const Home = () => {
 				website on a whim, and in doing so, decided to use a completely new
 				stack (to me). If you&apos;re at all interested in checking that out,
 				you can check out the build list here:
+			</div>
+			<div className="divider" />
+			<div className="collapse bg-base-100 border border-base-300 duration-300 ease-in-out">
+				<input type="checkbox" name="my-accordion-btn-2" />
+				<div className="collapse-title font-semibold">Build List</div>
+				<div className="collapse-content">
+					<BuildList />
+				</div>
 			</div>
 		</div>
 	);
