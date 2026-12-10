@@ -7,7 +7,7 @@ export const AboutMe = () => {
 	return (
 		<ul className="list-disc list-inside">
 			{aboutMe.map((i) => (
-				<li key={i} className="py-5 font-code font-bold">
+				<li key={i} className="py-5 font-code">
 					{i}
 				</li>
 			))}
