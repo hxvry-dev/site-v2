@@ -3,7 +3,7 @@ import { BuildList } from "../components/BuildList";
 
 export const Home = () => {
 	return (
-		<div className="flex flex-col max-w-sm mx-auto text-wrap">
+		<div className="flex flex-col max-w-md mx-auto text-wrap">
 			<div className="hero">
 				<div className="hero-content">
 					<h1 className="font-mono p-5 text-2xl">
@@ -15,7 +15,7 @@ export const Home = () => {
 				</div>
 			</div>
 			<div className="collapse bg-base-100 border border-base-300 duration-300 ease-in-out">
-				<input type="checkbox" name="my-accordion-btn-1" />
+				<input type="checkbox" />
 				<div className="flex collapse-title font-semibold justify-between items-center">
 					<div>A little about me!</div>
 					<div className="italic font-extralight">(click)</div>
@@ -33,7 +33,7 @@ export const Home = () => {
 			</div>
 			<div className="divider" />
 			<div className="collapse bg-base-100 border border-base-300 duration-300 ease-in-out">
-				<input type="checkbox" name="my-accordion-btn-2" />
+				<input type="checkbox" />
 				<div className="collapse-title font-semibold">Build List</div>
 				<div className="collapse-content">
 					<BuildList />
