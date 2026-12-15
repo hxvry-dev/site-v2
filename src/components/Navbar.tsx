@@ -8,6 +8,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
+import { ThemeController } from "./ThemeController";
 
 interface SocialLinkProps {
 	key: string;
@@ -60,7 +61,9 @@ export const Navbar = () => {
 
 	return (
 		<div className="navbar bg-base-200">
-			<div className="navbar-start" />
+			<div className="navbar-start">
+				<ThemeController />
+			</div>
 			<div className="navbar-center">
 				<NavLink to="/" className="font-logo text-2xl">
 					HO
@@ -84,7 +87,7 @@ export const Navbar = () => {
 				>
 					{socialLinks.map((i) => (
 						<li key={i.key}>
-							<NavLink to={i.url} className="grid grid-cols-2">
+							<NavLink to={i.url} className="flex items-center gap-5">
 								<i.icon />
 								{i.title}
 							</NavLink>

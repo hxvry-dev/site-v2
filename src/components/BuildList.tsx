@@ -75,9 +75,7 @@ export const BuildList = () => {
 				</h2>
 				<div className="collapse bg-base-100 border border-base-300 duration-300 ease-in-out">
 					<input type="checkbox" />
-					<div className="collapse-title font-semibold">
-						{i.desc}... Which means that it:
-					</div>
+					<div className="collapse-title font-semibold">{i.desc}</div>
 					<div className="collapse-content text-sm">{i.function}</div>
 				</div>
 			</div>

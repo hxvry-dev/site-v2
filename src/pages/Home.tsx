@@ -8,9 +8,11 @@ export const Home = () => {
 				<div className="hero-content">
 					<h1 className="font-mono p-5 text-2xl">
 						Hi! &mdash; I&apos;m{" "}
-						<div className="aura text-orange-400">
-							<p className="bg-base-100 px-2 text-base-content">Henry.</p>
-						</div>
+						<span className="aura aura-sm text-accent align-baseline">
+							<span className="badge badge-lg bg-base-100 text-base-content font-mono text-2xl h-auto py-0.5 px-2.5">
+								Henry
+							</span>
+						</span>
 					</h1>
 				</div>
 			</div>
