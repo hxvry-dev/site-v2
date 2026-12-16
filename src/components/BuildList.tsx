@@ -62,23 +62,37 @@ export const BuildList = () => {
 			docs: "https://daisyui.com/docs/install/",
 		},
 	];
-	return depList.map((i) => (
-		<div key={i.id} className="card w-96 bg-base-100 card-md mx-auto">
-			<div className="card-body">
-				<h2 className="card-title">
-					<NavLink
-						to={i.href}
-						className="border-b-2 border-transparent hover:border-orange-400 transition-colors"
-					>
-						{i.name}
-					</NavLink>
-				</h2>
-				<div className="collapse bg-base-100 border border-base-300 duration-300 ease-in-out">
-					<input type="checkbox" />
-					<div className="collapse-title font-semibold">{i.desc}</div>
-					<div className="collapse-content text-sm">{i.function}</div>
-				</div>
-			</div>
+
+	return (
+		<div className="overflow-x-auto">
+			<table className="table">
+				<thead>
+					<tr>
+						<th>Name</th>
+						<th>Description</th>
+						<th>Links</th>
+					</tr>
+				</thead>
+				<tbody>
+					{depList.map((i) => (
+						<tr key={i.id}>
+							<td>
+								<NavLink to={i.href} className="link whitespace-nowrap">
+									{i.name}
+								</NavLink>
+							</td>
+							<td className="max-w-xs overflow-x-auto">{i.desc}</td>
+							<td>
+								<div className="flex flex-col gap-1">
+									<NavLink to={i.docs} className="link link-secondary">
+										Documentation
+									</NavLink>
+								</div>
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
 		</div>
-	));
+	);
 };
