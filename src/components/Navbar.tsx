@@ -80,7 +80,7 @@ export const Navbar = () => {
 				</button>
 				<ul
 					ref={popoverRef}
-					className="dropdown menu bg-base-200 rounded-box mt-3 w-50 p-2 shadow"
+					className="dropdown dropdown-end menu bg-base-200 rounded-box mt-5 w-50"
 					popover="auto"
 					id="popover-1"
 					style={{ positionAnchor: "--anchor-1" } as React.CSSProperties}
