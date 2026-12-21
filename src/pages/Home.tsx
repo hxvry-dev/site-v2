@@ -37,6 +37,7 @@ export const Home = () => {
 				</NavLink>
 			</div>
 			<div className="divider" />
+			<NavLink to={"/idle-game"}>Idle Game [WIP]</NavLink>
 		</div>
 	);
 };

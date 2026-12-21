@@ -4,3 +4,4 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   sharp: true
+  idle-engine@git+https://github.com/hxvry-dev/idle-engine.git#1167cba0b079bb8b6ca89f1963989eeee92d221d: true
