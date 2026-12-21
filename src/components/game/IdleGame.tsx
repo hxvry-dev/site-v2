@@ -3,16 +3,15 @@ import {
 	Engine,
 	gameId,
 	generatorId,
-	resourceId,
 	upgradeId,
 } from "idle-engine";
 import { useEngine } from "idle-engine/react";
 import { useEffect, useState } from "react";
+import { CurrencyButton } from "./components/CurrencyButton";
+import { DisplayUpgrades } from "./components/ViewUpgrades";
+import { RESOURCES } from "./util/util";
 
 export const IdleGame = () => {
-	const GOLD_COIN = resourceId("gold-coin-01");
-	const GOLD_BAR = resourceId("gold-bar-01");
-
 	const [engine] = useState(() => {
 		const e = new Engine({
 			gameId: gameId("idle-game-01"),
@@ -20,23 +19,13 @@ export const IdleGame = () => {
 			maxOfflineMs: 8 * 60 * 60 * 1_000,
 			maxCatchUpTicks: 10_000,
 		});
-		e.registerGenerator({
-			id: generatorId("gold-coin-mint"),
-			resource: GOLD_COIN,
-			amountPerTick: 0.125,
-		});
-		e.registerGenerator({
-			id: generatorId("gold-bar-mint"),
-			resource: GOLD_BAR,
-			amountPerTick: 0.0125,
-		});
 		e.registerUpgrade({
 			id: upgradeId("gold-coin-mint-thicker-i"),
 			name: "Thicker Gold Coin Mint I",
 			cost: { "gold-coin-01": 5 },
 			effect: {
 				type: "generatorBonus",
-				resource: GOLD_COIN,
+				resource: RESOURCES.GOLD_COIN,
 				amountPerTick: 0.125,
 			},
 		});
@@ -46,12 +35,24 @@ export const IdleGame = () => {
 			cost: { "gold-bar-01": 5 },
 			effect: {
 				type: "generatorBonus",
-				resource: GOLD_BAR,
+				resource: RESOURCES.GOLD_BAR,
 				amountPerTick: 0.125,
 			},
 		});
+		e.registerGenerator({
+			id: generatorId("gold-coin-mint"),
+			resource: RESOURCES.GOLD_COIN,
+			amountPerTick: 0.125,
+		});
+		e.registerGenerator({
+			id: generatorId("gold-bar-mint"),
+			resource: RESOURCES.GOLD_BAR,
+			amountPerTick: 0.0125,
+		});
 		return e;
 	});
+
+	const state = useEngine(engine);
 
 	useEffect(() => {
 		const driver = createRealtimeDriver(engine);
@@ -59,25 +60,12 @@ export const IdleGame = () => {
 		return () => driver.stop();
 	}, [engine]);
 
-	const state = useEngine(engine);
-
 	return (
-		<div className="max-w-lg mx-auto justify-center">
-			<p>Tick {state.tick}</p>
-			<p>Currency:</p>
-
-			<p>Gold Bars: {Number(state.resources[GOLD_BAR]).toFixed(3)}</p>
-
-			<p>Gold Coins: {Number(state.resources[GOLD_COIN]).toFixed(3)}</p>
-
-			<button
-				type="button"
-				onClick={() => {
-					engine.addResource(GOLD_COIN, 1);
-				}}
-			>
-				Add Resource
-			</button>
+		<div className="flex flex-col max-w-lg mx-auto text-center space-y-5 mt-5">
+			<DisplayUpgrades state={state} />
+			<div>
+				<CurrencyButton engine={engine} currencyToAdd={RESOURCES.GOLD_COIN} />
+			</div>
 		</div>
 	);
 };
