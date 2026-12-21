@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 
 import "./App.css";
 
+import { BuildList } from "./components/BuildList";
 import { Home } from "./pages/Home";
 import { Projects } from "./pages/Projects";
 import { RootLayout } from "./pages/RootLayout";
@@ -20,6 +21,7 @@ if (container) {
 					<Route path="/" element={<RootLayout />}>
 						<Route index element={<Home />} />
 						<Route path="projects" element={<Projects />} />
+						<Route path="build-list" element={<BuildList />} />
 						<Route path="*" element={<Soon />} />
 					</Route>
 				</Routes>
