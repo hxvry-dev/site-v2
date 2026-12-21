@@ -64,35 +64,40 @@ export const BuildList = () => {
 	];
 
 	return (
-		<div className="overflow-x-auto">
-			<table className="table">
-				<thead>
-					<tr>
-						<th>Name</th>
-						<th>Description</th>
-						<th>Links</th>
-					</tr>
-				</thead>
-				<tbody>
-					{depList.map((i) => (
-						<tr key={i.id}>
-							<td>
-								<NavLink to={i.href} className="link whitespace-nowrap">
-									{i.name}
-								</NavLink>
-							</td>
-							<td className="max-w-xs overflow-x-auto">{i.desc}</td>
-							<td>
-								<div className="flex flex-col gap-1">
-									<NavLink to={i.docs} className="link link-secondary">
-										Documentation
-									</NavLink>
-								</div>
-							</td>
+		<div className="max-w-lg mx-auto mt-5 space-y-5">
+			<h1 className="text-base-content font-mono text-2xl text-center">
+				Build List
+			</h1>
+			<div className="overflow-x-auto border border-base-content">
+				<table className="table table-zebra">
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Description</th>
+							<th>Links</th>
 						</tr>
-					))}
-				</tbody>
-			</table>
+					</thead>
+					<tbody>
+						{depList.map((i) => (
+							<tr key={i.id}>
+								<td>
+									<NavLink to={i.href} className="link whitespace-nowrap">
+										{i.name}
+									</NavLink>
+								</td>
+								<td className="max-w-xs overflow-x-auto">{i.desc}</td>
+								<td>
+									<div className="flex flex-col gap-1">
+										<NavLink to={i.docs} className="link link-secondary">
+											Documentation
+										</NavLink>
+									</div>
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
 		</div>
 	);
 };
