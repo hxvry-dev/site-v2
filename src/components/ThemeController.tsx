@@ -78,7 +78,7 @@ export const ThemeController = () => {
 				<IconPalette />
 			</button>
 			<ul
-				className="dropdown menu bg-base-200 rounded-box mt-3 w-50 p-2"
+				className="dropdown dropdown-start menu bg-base-200 rounded-box mt-5 w-50"
 				popover="auto"
 				id="popover-2"
 				style={{ positionAnchor: "--anchor-2" } as React.CSSProperties}
