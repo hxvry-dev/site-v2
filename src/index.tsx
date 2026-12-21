@@ -5,7 +5,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import "./App.css";
 
 import { BuildList } from "./components/BuildList";
-import { IdleGame } from "./components/IdleGame";
+import { IdleGame } from "./components/game/IdleGame";
 import { Home } from "./pages/Home";
 import { Projects } from "./pages/Projects";
 import { RootLayout } from "./pages/RootLayout";
