@@ -31,7 +31,7 @@ importers:
         version: 4.3.5
       idle-engine:
         specifier: git+ssh://git@github.com:hxvry-dev/idle-engine.git
-        version: git+https://github.com/hxvry-dev/idle-engine.git#4627d4879d869bcedda6a47a42f9a7591732a0de(react@19.3.1)
+        version: git+https://github.com/hxvry-dev/idle-engine.git#ff5350434cb3f1b7ace2db11c646b10912f20ffd(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -1269,8 +1269,8 @@ packages:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
 
-  idle-engine@git+https://github.com/hxvry-dev/idle-engine.git#4627d4879d869bcedda6a47a42f9a7591732a0de:
-    resolution: {commit: 4627d4879d869bcedda6a47a42f9a7591732a0de, repo: https://github.com/hxvry-dev/idle-engine.git, type: git}
+  idle-engine@git+https://github.com/hxvry-dev/idle-engine.git#ff5350434cb3f1b7ace2db11c646b10912f20ffd:
+    resolution: {commit: ff5350434cb3f1b7ace2db11c646b10912f20ffd, repo: https://github.com/hxvry-dev/idle-engine.git, type: git}
     version: 0.5.0
     peerDependencies:
       react: '>=17'
@@ -3048,7 +3048,7 @@ snapshots:
 
   has-flag@4.0.0: {}
 
-  idle-engine@git+https://github.com/hxvry-dev/idle-engine.git#4627d4879d869bcedda6a47a42f9a7591732a0de(react@19.3.1):
+  idle-engine@git+https://github.com/hxvry-dev/idle-engine.git#ff5350434cb3f1b7ace2db11c646b10912f20ffd(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 
