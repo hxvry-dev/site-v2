@@ -1,21 +1,18 @@
 import { type IdleGameProps, RESOURCE_NAMES } from "../util/util";
 
-export const DisplayUpgrades = ({ state }: IdleGameProps) => {
+export const ViewUpgrades = ({ state }: IdleGameProps) => {
 	return (
-		<div>
-			<ul>
-				{state?.generators.map((x) => (
-					<li key={x.id}>
-						{RESOURCE_NAMES[x.resource]}: {x.amountPerTick.toFixed(3)}
-					</li>
-				))}
-				<div className="divider" />
-				{Object.entries(state?.resources ?? {}).map(([k, v]) => (
-					<li key={k}>
-						{RESOURCE_NAMES[k]}: {v.toFixed(3)}
-					</li>
-				))}
-			</ul>
+		<div className="grid grid-cols-[auto-1fr] gap-x-5 p-5">
+			<div className="font-mono text-sm">Resources gained/tick</div>
+			<div className="divider col-span-2 my-0" />
+			{Object.entries(state?.generators ?? {}).map(([k, v]) => (
+				<div key={k} className="grid grid-cols-subgrid col-span-2">
+					<span className="text-sm">{RESOURCE_NAMES[v.resource]}:</span>
+					<span className="text-sm font-mono">
+						{v.amountPerTick.toFixed(3)}
+					</span>
+				</div>
+			))}
 		</div>
 	);
 };
