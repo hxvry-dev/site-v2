@@ -10,14 +10,14 @@ export interface IdleGameProps {
 	state: GameState;
 }
 
-export interface IdleGameMainButtonProps extends Partial<IdleGameProps> {
-	engine: Engine;
-	currencyToAdd: ResourceId;
-}
-
 export interface IdleGameResourceViewProps extends Partial<IdleGameProps> {}
 
 export interface IdleGamePrestigeViewProps extends Partial<IdleGameProps> {}
+
+export interface IdleGamePanelProps extends Partial<IdleGameProps> {
+	engine: Engine;
+	currencyToAdd: ResourceId;
+}
 
 /** Constants */
 export const RESOURCE_NAMES: Record<string, string> = {
