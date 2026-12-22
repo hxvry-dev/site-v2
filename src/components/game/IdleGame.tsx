@@ -8,10 +8,7 @@ import {
 } from "idle-engine";
 import { useEngine } from "idle-engine/react";
 import { useEffect, useState } from "react";
-import { CurrencyButton } from "./components/CurrencyButton";
-import { PrestigeView } from "./components/PrestigeView";
-import { ResourceView } from "./components/ResourceView";
-import { ViewUpgrades } from "./components/ViewUpgrades";
+import { GamePanel } from "./components/GamePanel";
 import { PRESTIGE, RESOURCES } from "./util/util";
 
 export const IdleGame = () => {
@@ -69,13 +66,12 @@ export const IdleGame = () => {
 
 	return (
 		<div className="flex flex-col max-w-fit mx-auto text-center space-y-5 mt-5">
-			<div className="join border-none gap-5 mx-auto text-left *:join-item">
-				<ViewUpgrades state={state} />
-				<PrestigeView state={state} />
-				<ResourceView state={state} />
-			</div>
-			<div>
-				<CurrencyButton engine={engine} currencyToAdd={RESOURCES.GOLD_COIN} />
+			<div className="flex flex-row justify-center border-none gap-5 mx-auto text-left">
+				<GamePanel
+					engine={engine}
+					state={state}
+					currencyToAdd={RESOURCES.GOLD_COIN}
+				/>
 			</div>
 			<small className="max-w-sm mx-auto font-mono">
 				<span>Engine Version: </span>
