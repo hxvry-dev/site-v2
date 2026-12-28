@@ -87,6 +87,16 @@ export const IdleGame = () => {
 				<span>Engine Version: </span>
 				{ENGINE_VERSION}
 			</small>
+			<button
+				type="button"
+				className="btn btn-error"
+				onClick={() => {
+					localStorage.removeItem(state.gameId);
+					window.location.reload();
+				}}
+			>
+				Delete Storage
+			</button>
 		</div>
 	);
 };
