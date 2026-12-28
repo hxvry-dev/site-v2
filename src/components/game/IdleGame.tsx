@@ -38,6 +38,7 @@ export const IdleGame = () => {
 				resource: RESOURCES.GOLD_COIN,
 				amountPerTick: 0.125,
 			},
+			description: "Test 1",
 		});
 		e.registerUpgrade({
 			id: upgradeId("gold-bar-mint-bigger-bars-i"),
@@ -48,6 +49,7 @@ export const IdleGame = () => {
 				resource: RESOURCES.GOLD_BAR,
 				amountPerTick: 0.125,
 			},
+			description: "Test 2",
 		});
 		e.registerGenerator({
 			id: generatorId("gold-coin-mint"),
