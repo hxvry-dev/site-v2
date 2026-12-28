@@ -61,7 +61,6 @@ export const IdleGame = () => {
 			resource: RESOURCES.GOLD_BAR,
 			amountPerTick: 0.0125,
 		});
-		e.configurePrestige(PRESTIGE);
 		return e;
 	});
 
