@@ -1,4 +1,5 @@
 import { type IdleGamePanelProps, RESOURCE_NAMES } from "../util/util";
+import { UpgradeView } from "./UpgradeView";
 
 export const GamePanel = ({
 	state,
@@ -45,6 +46,8 @@ export const GamePanel = ({
 			>
 				Add Currency: {RESOURCE_NAMES[currencyToAdd]}
 			</button>
+			<div className="divider" />
+			<UpgradeView state={state} engine={engine} />
 		</div>
 	);
 };
