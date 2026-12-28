@@ -10,7 +10,12 @@ import {
 import { useEngine } from "idle-engine/react";
 import { useEffect, useState } from "react";
 import { GamePanel } from "./components/GamePanel";
-import { PRESTIGE, RESOURCES } from "./util/util";
+import {
+	PRESTIGE,
+	RESOURCES,
+	registerNextCoinUpgrade,
+	syncCoinUpgrades,
+} from "./util/util";
 
 export const IdleGame = () => {
 	const adapter: LocalStorageAdapter = new LocalStorageAdapter();
@@ -21,11 +26,12 @@ export const IdleGame = () => {
 			maxOfflineMs: 8 * 60 * 60 * 1_000,
 			maxCatchUpTicks: 10_000,
 		});
+		syncCoinUpgrades(e);
 		e.load(adapter, e.gameId)
 			.then((res) => {
 				if (res.loaded) {
-					console.log("loaded!", res?.save);
 					e.configurePrestige(PRESTIGE);
+					syncCoinUpgrades(e);
 				}
 			})
 			.finally(() => e.save(adapter, e.gameId));
@@ -60,6 +66,20 @@ export const IdleGame = () => {
 			id: generatorId("gold-bar-mint"),
 			resource: RESOURCES.GOLD_BAR,
 			amountPerTick: 0.0125,
+		});
+
+		/** This is how we do multi-level upgrades for now. */
+		e.registerUpgradeEffect("rg-coin-mint", (params, ctx) => {
+			const level = params.level as number;
+
+			ctx.addGenerator({
+				id: generatorId(`rg-gold-coin-mint-${level}`),
+				resource: RESOURCES.GOLD_COIN,
+				amountPerTick: 5,
+				every: 1,
+			});
+
+			registerNextCoinUpgrade(engine, level + 1);
 		});
 		return e;
 	});
