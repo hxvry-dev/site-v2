@@ -4,6 +4,7 @@ import {
 	Engine,
 	gameId,
 	generatorId,
+	LocalStorageAdapter,
 	upgradeId,
 } from "idle-engine";
 import { useEngine } from "idle-engine/react";
@@ -12,6 +13,7 @@ import { GamePanel } from "./components/GamePanel";
 import { PRESTIGE, RESOURCES } from "./util/util";
 
 export const IdleGame = () => {
+	const adapter: LocalStorageAdapter = new LocalStorageAdapter();
 	const [engine] = useState(() => {
 		const e = new Engine({
 			gameId: gameId("idle-game-01"),
@@ -19,6 +21,14 @@ export const IdleGame = () => {
 			maxOfflineMs: 8 * 60 * 60 * 1_000,
 			maxCatchUpTicks: 10_000,
 		});
+		e.load(adapter, e.gameId)
+			.then((res) => {
+				if (res.loaded) {
+					console.log("loaded!", res?.save);
+					e.configurePrestige(PRESTIGE);
+				}
+			})
+			.finally(() => e.save(adapter, e.gameId));
 		e.registerUpgrade({
 			id: upgradeId("gold-coin-mint-thicker-i"),
 			name: "Thicker Gold Coin Mint I",
@@ -61,8 +71,7 @@ export const IdleGame = () => {
 		return () => driver.stop();
 	}, [engine]);
 
-	console.log(`State: `, state);
-	console.log(`Engine: `, engine);
+	engine.save(adapter, state.gameId);
 
 	return (
 		<div className="flex flex-col max-w-fit mx-auto text-center space-y-5 mt-5">
