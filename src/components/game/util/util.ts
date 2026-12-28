@@ -19,6 +19,10 @@ export interface IdleGamePanelProps extends Partial<IdleGameProps> {
 	currencyToAdd: ResourceId;
 }
 
+export interface IdleGameUpgradeViewProps extends Partial<IdleGameProps> {
+	engine: Engine;
+}
+
 /** Constants */
 export const RESOURCE_NAMES: Record<string, string> = {
 	"gold-coin-01": "Gold Coin",
