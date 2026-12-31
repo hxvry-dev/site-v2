@@ -18,7 +18,7 @@ export const GamePanel = ({
 							<div
 								className="tooltip"
 								data-tip={
-									Object.values(state?.generators ?? {})
+									(state?.generators ?? [])
 										.filter((g) => g.resource === k)
 										.map(
 											(g) =>

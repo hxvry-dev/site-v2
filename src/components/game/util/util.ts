@@ -49,29 +49,26 @@ export const getUpgradeCost = (level: number): number => {
 	return Math.floor(BASE_COST * COST_MULT ** level);
 };
 
-export const registerNextCoinUpgrade = (engine: Engine, level: number) => {
-	const nextId = upgradeId(`rg-gold-coin-mint-${level}`);
-	for (const def of engine.state.upgradeDefs) {
-		if (def.id.startsWith(`rg-gold-coin-mint-`) && def.id !== nextId) {
-			engine.unregisterUpgrade(def.id);
-		}
-	}
-	if (engine.state.upgradeDefs.some((def) => def.id === nextId)) return;
+export const registerGoldCoinMint = (engine: Engine) => {
+	const MAX_LEVEL = 20;
 	engine.registerUpgrade({
-		id: nextId,
-		name: `Gold Coin Mint (Level ${level + 1})`,
-		cost: { "gold-coin-01": getUpgradeCost(level) },
+		id: upgradeId("gold-coin-mint"),
+		name: "Gold Coin Mint",
+		description: "+5 gold coins per tick per level.",
+		cost: { "gold-coin-01": getUpgradeCost(0) },
 		effect: {
-			type: "custom",
-			effectType: "rg-coin-mint",
-			params: { level },
+			type: "generatorBonus",
+			resource: RESOURCES.GOLD_COIN,
+			amountPerTick: 5,
 		},
+		maxLevel: MAX_LEVEL,
+		levels: Array.from({ length: MAX_LEVEL }, (_, level) => ({
+			cost: { "gold-coin-01": getUpgradeCost(level) },
+			effect: {
+				type: "generatorBonus" as const,
+				resource: RESOURCES.GOLD_COIN,
+				amountPerTick: 5,
+			},
+		})),
 	});
-};
-
-export const syncCoinUpgrades = (engine: Engine) => {
-	const owned = engine.state.runtimeGenerators.filter((id) =>
-		id.startsWith(`rg-gold-coin-mint`),
-	).length;
-	registerNextCoinUpgrade(engine, owned);
 };
